@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muttarasu Sujitha - Resume</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #dfe7e3; color: #17231f; font-family: "Segoe UI", Arial, sans-serif; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #fbfdfc;
+      display: grid;
+      grid-template-columns: 68mm 142mm;
+      box-shadow: 0 16px 50px rgba(21, 50, 40, 0.16);
+    }
+    aside {
+      position: relative;
+      background: #102820;
+      color: #eef7f2;
+      padding: 12mm 8mm 8mm;
+      overflow: hidden;
+    }
+    aside::before {
+      content: "";
+      position: absolute;
+      width: 52mm;
+      height: 52mm;
+      right: -32mm;
+      top: -28mm;
+      border: 1px solid rgba(128, 226, 179, 0.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 7mm rgba(128, 226, 179, 0.025), 0 0 0 14mm rgba(128, 226, 179, 0.018);
+    }
+    main { padding: 10mm 9mm 7mm; }
+    h1 { position: relative; margin: 0 0 2mm; font-size: 23pt; line-height: 0.94; letter-spacing: -1px; }
+    h1 span { display: block; color: #82ddb1; }
+    .role {
+      width: fit-content;
+      margin: 5mm 0 7mm;
+      padding: 1.8mm 2.6mm;
+      border: 1px solid rgba(130, 221, 177, 0.22);
+      border-radius: 999px;
+      color: #d6eee2;
+      background: rgba(130, 221, 177, 0.07);
+      font-size: 7.7pt;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+    .contact { display: grid; gap: 1.8mm; font-size: 8.2pt; line-height: 1.25; overflow-wrap: anywhere; }
+    .contact a { color: inherit; text-decoration: none; }
+    .contact div { padding-left: 3mm; border-left: 1.2px solid rgba(130, 221, 177, 0.55); }
+    .side-title {
+      margin: 6mm 0 2.8mm;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(211, 239, 224, 0.13);
+      color: #82ddb1;
+      font-size: 7.5pt;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+    .tag-cloud span {
+      padding: 1.1mm 1.8mm;
+      border: 1px solid rgba(130, 221, 177, 0.18);
+      border-radius: 999px;
+      color: #e4f1ea;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 7.2pt;
+      line-height: 1;
+    }
+    .degree { margin-bottom: 2.8mm; }
+    .degree strong { display: block; font-size: 8.2pt; color: #f4faf7; }
+    .degree span { display: block; margin-top: 0.7mm; color: #b8cfc4; font-size: 7.1pt; line-height: 1.32; }
+    .summary {
+      margin: 0 0 4.5mm;
+      padding: 3.2mm 4mm;
+      border-left: 2px solid #55c793;
+      border-radius: 0 2mm 2mm 0;
+      background: #edf6f1;
+      color: #42564e;
+      font-size: 8.6pt;
+      line-height: 1.42;
+    }
+    .section { margin-top: 4mm; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 0 0 2.5mm;
+      color: #17382d;
+      font-size: 9.8pt;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .section h2::after { content: ""; flex: 1; height: 1px; background: #dce8e2; }
+    .item { position: relative; margin: 0 0 3.2mm; padding-left: 3.5mm; }
+    .item::before { content: ""; position: absolute; left: 0; top: 1.2mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: #55c793; box-shadow: 0 0 0 1mm #edf6f1; }
+    .item-head { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+    .item h3 { margin: 0; font-size: 9.5pt; }
+    .item .meta { color: #60736a; font-size: 7.5pt; white-space: nowrap; }
+    .item .tech { margin: 0.7mm 0 1.2mm; color: #278a62; font-size: 7.3pt; font-weight: 800; }
+    ul { margin: 0.5mm 0 0; padding-left: 3.8mm; color: #53655e; font-size: 7.6pt; line-height: 1.34; }
+    li { margin-bottom: 0.45mm; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; }
+    .project { min-height: 27mm; padding: 2.6mm 3mm; border: 1px solid #dee8e3; border-radius: 2.5mm; background: #fff; }
+    .project h3 { margin: 0 0 0.7mm; color: #17382d; font-size: 8.7pt; }
+    .project .tech { margin: 0 0 0.8mm; color: #278a62; font-size: 6.9pt; font-weight: 800; }
+    .project p { margin: 0; color: #5b6b65; font-size: 7.1pt; line-height: 1.32; }
+    .achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; }
+    .achievement { padding: 2.5mm 3mm; border-left: 2px solid #55c793; border-radius: 0 2mm 2mm 0; background: #edf6f1; }
+    .achievement strong { display: block; font-size: 8.2pt; color: #17382d; }
+    .achievement span { display: block; margin-top: 0.7mm; color: #5b6b65; font-size: 7pt; line-height: 1.28; }
+    @media screen and (max-width: 794px) {
+      body { background: #fbfdfc; }
+      .page { width: 100%; height: auto; min-height: 100vh; grid-template-columns: 34% 66%; }
+      aside { padding: 28px 20px; }
+      main { padding: 24px 20px; }
+    }
+    @media print { body { background: #fff; } .page { width: 210mm; height: 297mm; margin: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside>
+      <h1>Muttarasu<br><span>Sujitha</span></h1>
+      <p class="role">FULL STACK & AI DEVELOPER</p>
+      <div class="contact">
+        <div>Gmail</div>
+        <div><a href="https://github.com/muttarasusujitha">github.com/muttarasusujitha</a></div>
+        <div><a href="https://www.linkedin.com/in/sujitha-m-b42a99340">LinkedIn Profile</a></div>
+      </div>
+
+      <h2 class="side-title">Core Skills</h2>
+      <div class="tag-cloud">
+        <span>Python</span><span>JavaScript</span><span>React.js</span><span>FastAPI</span>
+        <span>Flask</span><span>MongoDB</span><span>SQL</span><span>REST APIs</span>
+        <span>AI Agents</span><span>RAG</span><span>Gemini AI</span><span>Power BI</span>
+        <span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>PySpark</span>
+      </div>
+
+      <h2 class="side-title">Education</h2>
+      <div class="degree"><strong>B.Tech - ECE</strong><span>Gouthami Institute of Technology and Management for Women<br>2022 - 2026 · CGPA 8.53</span></div>
+      <div class="degree"><strong>Intermediate - MPC</strong><span>Narayana Junior College<br>2020 - 2022 · CGPA 8.24</span></div>
+      <div class="degree"><strong>SSC</strong><span>Zilla Parishad High School<br>2020 · GPA 10.0</span></div>
+
+      <h2 class="side-title">Certifications</h2>
+      <div class="tag-cloud">
+        <span>Python 101 - IBM</span><span>Power BI - SkillUp</span>
+        <span>AI & ML - NexHub</span><span>Full Stack - Clahan</span><span>Web Development - 1STOP</span>
+      </div>
+    </aside>
+
+    <main>
+      <p class="summary">Full Stack Developer with 1 year of experience in frontend and backend development, REST API integration, database management, and workflow automation. Experienced in AI-powered applications, data analysis, visualization, and third-party integrations, with a strong focus on scalable and reliable software solutions.</p>
+
+      <section class="section">
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="item-head"><h3>Full Stack Developer Intern</h3><span class="meta">Clahan Technologies · 2026</span></div>
+          <p class="tech">React.js · FastAPI · Python · MongoDB · Gemini AI</p>
+          <ul>
+            <li>Built AI-powered TrainerSync and JobAgent workflows for recruitment and job application automation.</li>
+            <li>Automated resume parsing, candidate matching, communication, scheduling, and application tracking.</li>
+            <li>Integrated LinkedIn, Google Meet, Gmail, Google Calendar, WhatsApp, and REST APIs.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-head"><h3>Power BI Trainer</h3><span class="meta">Gouthami Institute · 2024 - 2025</span></div>
+          <ul><li>Conducted 3 offline and 2 online workshops for 200+ participants; taught dashboards, data storytelling, and real-world sales analysis.</li></ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Selected Projects</h2>
+        <div class="projects">
+          <div class="project"><h3>TrainerSync</h3><div class="tech">React · FastAPI · MongoDB · Gemini AI</div><p>AI trainer matching and recruitment automation platform with resume parsing and meeting workflows.</p></div>
+          <div class="project"><h3>JobAgent</h3><div class="tech">Python · React · MongoDB · Browser Automation</div><p>Job discovery and application automation across LinkedIn, Naukri, and company career portals.</p></div>
+          <div class="project"><h3>Organ & Blood Donation</h3><div class="tech">Flask · MongoDB · JavaScript</div><p>Donor-recipient platform with registration, secure login, and request management.</p></div>
+          <div class="project"><h3>Plagiarism Checker</h3><div class="tech">Python · Flask · MongoDB</div><p>Code similarity checker with admin monitoring and submission tracking.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Achievements</h2>
+        <div class="achievements">
+          <div class="achievement"><strong>200+ participants trained</strong><span>Power BI dashboards, data analysis, and data storytelling.</span></div>
+          <div class="achievement"><strong>Starbucks Sales Dashboard</strong><span>Interactive KPI dashboard delivering sales and customer insights.</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
