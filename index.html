@@ -4612,6 +4612,214 @@
       .contact-box .section-header .kicker {
         margin-inline: auto;
       }
+
+      @media (min-width: 1200px) and (min-height: 700px) {
+        .hero {
+          min-height: 0;
+          padding: 12px 0;
+        }
+
+        .hero-grid {
+          gap: 28px;
+        }
+
+        .hero-grid > div:first-child {
+          max-width: 720px;
+        }
+
+        .hero .eyebrow {
+          margin-bottom: 10px;
+          padding: 6px 10px;
+          font-size: 0.72rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.6rem, 3.5vw, 3.35rem);
+          line-height: 0.98;
+        }
+
+        .hero h1 br {
+          display: none;
+        }
+
+        .hero .hero-role {
+          margin-top: 8px;
+          font-size: 1.05rem;
+        }
+
+        .hero .lead-label {
+          margin-top: 12px;
+        }
+
+        .hero .lead {
+          margin-top: 7px;
+          padding: 10px 12px;
+          font-size: 0.82rem;
+          line-height: 1.42;
+        }
+
+        .hero .button-row {
+          gap: 10px;
+          margin-top: 12px;
+        }
+
+        .hero .btn {
+          min-height: 42px;
+          padding-inline: 16px;
+        }
+
+        .hero .stat-bar {
+          gap: 6px;
+          margin-top: 10px;
+        }
+
+        .hero .stat-bar li {
+          padding: 5px 8px;
+          font-size: 0.65rem;
+        }
+
+        .portrait-wrap {
+          left: 0;
+          width: min(100%, 210px);
+          padding: 8px 0 52px;
+        }
+
+        .portrait-availability {
+          right: -10px;
+          padding: 7px 10px;
+        }
+
+        .project-highlight {
+          right: -16px;
+          left: -16px;
+          padding: 10px 12px;
+        }
+
+        #about {
+          padding-block: 18px;
+        }
+
+        #about .section-header {
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+
+        #about .section-header h2 {
+          max-width: none;
+          font-size: clamp(1.8rem, 2.4vw, 2.2rem);
+          line-height: 1.08;
+        }
+
+        #about .about-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+
+        #about .about-copy {
+          padding: 14px 18px;
+        }
+
+        #about .about-copy p {
+          margin-bottom: 7px;
+          font-size: 0.82rem;
+          line-height: 1.42;
+        }
+
+        #about .about-copy p:last-child {
+          margin-bottom: 0;
+        }
+
+        #about .about-metrics {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+
+        #about .metric {
+          padding: 10px 12px;
+        }
+
+        #about .metric strong {
+          margin-bottom: 3px;
+          font-size: 1.05rem;
+        }
+
+        #about .metric span {
+          display: block;
+          font-size: 0.72rem;
+          line-height: 1.35;
+        }
+      }
+
+      @media (min-width: 1200px) and (min-height: 700px) and (max-height: 760px) {
+        .hero .eyebrow {
+          line-height: 1.2;
+        }
+
+        .hero .hero-role {
+          margin-top: 4px;
+          line-height: 1.2;
+        }
+
+        .hero .lead-label {
+          margin-top: 6px;
+        }
+
+        .hero .lead {
+          margin-top: 5px;
+          margin-bottom: 0;
+          padding: 8px 10px;
+          font-size: 0.78rem;
+          line-height: 1.32;
+        }
+
+        .hero .button-row {
+          margin-top: 8px;
+        }
+
+        .hero .btn {
+          min-height: 38px;
+        }
+
+        .hero .stat-bar {
+          margin-top: 6px;
+        }
+
+        .portrait-wrap {
+          width: min(100%, 200px);
+          padding-bottom: 42px;
+        }
+
+        #about {
+          padding-block: 14px;
+        }
+
+        #about .section-header {
+          margin-bottom: 6px;
+        }
+
+        #about .about-grid,
+        #about .about-metrics {
+          gap: 8px;
+        }
+
+        #about .about-copy {
+          padding: 12px 16px;
+        }
+
+        #about .about-copy p {
+          margin-bottom: 5px;
+          font-size: 0.78rem;
+          line-height: 1.35;
+        }
+
+        #about .metric {
+          padding: 8px 10px;
+        }
+
+        #about .metric span {
+          font-size: 0.68rem;
+        }
+      }
     </style>
   </head>
   <body>
