@@ -3355,6 +3355,16 @@
         font-weight: 800;
       }
 
+      .project-highlight-kicker::before {
+        content: "";
+        flex: 0 0 7px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #155eef;
+        animation: hero-project-dot 1.8s ease-in-out infinite;
+      }
+
       .eyebrow::before {
         background: #ffffff;
         box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
@@ -4871,6 +4881,81 @@
       }
 
       @media (min-width: 981px) and (max-height: 760px) {
+        .hero {
+          padding-block: 20px;
+        }
+
+        .hero > .container {
+          width: min(1480px, calc(100% - 64px));
+        }
+
+        .hero-grid {
+          max-width: 1480px;
+          grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+          gap: clamp(40px, 5vw, 80px);
+        }
+
+        .hero-grid > div:first-child {
+          max-width: 820px;
+        }
+
+        .hero h1 {
+          font-size: clamp(3.1rem, 4vw, 4.5rem);
+          line-height: 0.98;
+        }
+
+        .hero h1 br {
+          display: block;
+        }
+
+        .hero .eyebrow {
+          margin-bottom: 14px;
+          padding: 8px 14px;
+          font-size: 0.78rem;
+        }
+
+        .hero .hero-role {
+          margin-top: 12px;
+          font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+        }
+
+        .hero .lead-label {
+          margin-top: 16px;
+        }
+
+        .hero .lead {
+          max-width: 760px;
+          margin-top: 8px;
+          padding: 14px 18px;
+          font-size: 0.94rem;
+          line-height: 1.5;
+        }
+
+        .hero .button-row {
+          gap: 14px;
+          margin-top: 18px;
+        }
+
+        .hero .btn {
+          min-height: 48px;
+        }
+
+        .hero .stat-bar {
+          gap: 8px;
+          margin-top: 16px;
+        }
+
+        .hero .stat-bar li {
+          padding: 7px 10px;
+          font-size: 0.72rem;
+        }
+
+        .portrait-wrap {
+          width: min(100%, 340px);
+          max-width: 340px;
+          padding: 24px 0 90px;
+        }
+
         #about {
           padding-block: 18px;
         }
@@ -4958,6 +5043,1154 @@
           scroll-snap-type: y proximity;
         }
       }
+
+      :root {
+        --container: 1360px;
+      }
+
+      html {
+        scroll-snap-type: y proximity;
+      }
+
+      section {
+        padding-block: clamp(32px, 4vw, 56px);
+      }
+
+      .section-header {
+        margin-bottom: clamp(18px, 2.2vw, 28px);
+      }
+
+      main > section.hero,
+      main > section:not(.hero) {
+        min-height: 0;
+        scroll-margin-top: 0;
+      }
+
+      main > section:not(.hero) {
+        display: block;
+      }
+
+      .brand {
+        font-size: clamp(1.35rem, 2vw, 1.9rem);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 3.25vw, 3.6rem);
+        line-height: 0.98;
+        white-space: nowrap;
+      }
+
+      .nav {
+        width: calc(100% - 48px);
+        max-width: none;
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          width: calc(100% - 24px);
+        }
+
+        .hero h1 {
+          font-size: clamp(1.7rem, 8.5vw, 2.4rem);
+        }
+      }
+
+      #education .education-journey {
+        position: relative;
+        gap: 22px;
+        padding-top: 34px;
+      }
+
+      #education .education-journey::before,
+      #education .education-journey::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: calc((100% - 44px) / 6);
+        right: calc((100% - 44px) / 6);
+        height: 2px;
+        background: linear-gradient(90deg, #b8cfff, #155eef 50%, #b8cfff);
+      }
+
+      #education .education-journey::after {
+        display: none;
+      }
+
+      #education .education-stop {
+        position: relative;
+        display: flex;
+        min-height: 260px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 26px 24px;
+        border: 1px solid #e0e8f3;
+        border-top: 3px solid #155eef;
+        border-radius: 18px;
+        background: linear-gradient(155deg, #ffffff 0%, #f7f9fd 100%);
+        box-shadow: 0 12px 30px rgba(30, 64, 120, 0.08);
+        text-align: left;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      #education .education-stop.featured {
+        border-color: #cfddf7;
+        border-top-color: #155eef;
+        background: linear-gradient(145deg, #edf4ff 0%, #ffffff 88%);
+        box-shadow: 0 16px 36px rgba(21, 94, 239, 0.12);
+      }
+
+      #education .education-stop::before {
+        position: absolute;
+        top: -30px;
+        left: calc(50% - 8px);
+        z-index: 1;
+        width: 16px;
+        height: 16px;
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        background: #155eef;
+        box-shadow: 0 0 0 1px #155eef, 0 3px 10px rgba(21, 94, 239, 0.25);
+        content: "";
+      }
+
+      #education .education-level {
+        margin-bottom: 14px;
+        color: #5c6e8a;
+        font-size: 0.7rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      #education .education-stop.featured .education-level {
+        color: #155eef;
+      }
+
+      #education .education-period {
+        display: block;
+        margin-bottom: 12px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #155eef;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      #education .education-stop h3,
+      #education .education-stop.featured h3 {
+        margin: 0 0 8px;
+        color: #172b4d;
+        font-size: 1.35rem;
+        line-height: 1.2;
+      }
+
+      #education .education-stop.featured h3 {
+        color: #1748a8;
+      }
+
+      #education .education-stop p {
+        max-width: 34ch;
+        margin: 0;
+        color: #52647e;
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.55;
+      }
+
+      #education .education-stop .education-grade {
+        margin-top: auto;
+        padding: 7px 12px;
+        border: 1px solid #d6e5ff;
+        border-radius: 999px;
+        background: #edf4ff;
+        box-shadow: none;
+        color: #1748a8;
+        font: 800 0.78rem var(--font-body);
+        line-height: 1.3;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        #education .education-stop:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 20px 42px rgba(30, 64, 120, 0.14);
+        }
+      }
+
+      @media (max-width: 640px) {
+        #education .education-journey {
+          gap: 18px;
+          padding: 0 0 0 22px;
+        }
+
+        #education .education-journey::before {
+          top: 10px;
+          right: auto;
+          bottom: 36px;
+          left: 5px;
+          width: 2px;
+          height: auto;
+          background: linear-gradient(180deg, #b8cfff, #155eef 50%, #b8cfff);
+        }
+
+        #education .education-stop,
+        #education .education-stop.featured {
+          min-height: 0;
+          padding: 22px;
+          border: 1px solid #e0e8f3;
+          border-top: 3px solid #155eef;
+          border-radius: 16px;
+        }
+
+        #education .education-stop::before {
+          top: 24px;
+          left: -25px;
+        }
+
+        #education .education-level {
+          margin-bottom: 10px;
+        }
+
+        #education .education-period {
+          font-size: 1.05rem;
+        }
+
+        #education .education-stop .education-grade {
+          margin-top: 16px;
+        }
+      }
+
+      #projects .project-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 22px;
+      }
+
+      #projects .project-card {
+        position: relative;
+        isolation: isolate;
+        min-height: 280px;
+        padding: 28px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        background: linear-gradient(155deg, #ffffff 0%, var(--project-wash, #f7f9fd) 100%);
+        box-shadow: 0 16px 38px rgba(30, 48, 83, 0.08);
+        gap: 16px;
+      }
+
+      #projects .project-card:nth-child(2) {
+        --project-accent: #7058d6;
+        --project-wash: #f5f2ff;
+        grid-column: span 5;
+        min-height: 340px;
+      }
+
+      #projects .project-card:nth-child(3) {
+        --project-accent: #128b83;
+        --project-wash: #eefaf8;
+        grid-column: span 4;
+      }
+
+      #projects .project-card:nth-child(4) {
+        --project-accent: #d18425;
+        --project-wash: #fff8ed;
+        grid-column: span 4;
+      }
+
+      #projects .project-card:nth-child(5) {
+        --project-accent: #2874b8;
+        --project-wash: #eff7ff;
+        grid-column: span 4;
+      }
+
+      #projects .project-card:nth-child(n + 2) {
+        border-top: 3px solid var(--project-accent);
+      }
+
+      #projects .project-card::before {
+        height: 3px;
+        background: var(--project-accent);
+        transform: scaleX(1);
+      }
+
+      #projects .project-card:nth-child(n + 2)::before {
+        display: none;
+      }
+
+      #projects .project-card:nth-child(n + 2) .eyebrow-mini {
+        padding: 7px 11px;
+        border: 1px solid rgba(36, 52, 83, 0.06);
+        border-radius: 999px;
+        background: var(--project-wash);
+        color: var(--project-accent);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      #projects .project-card h3 {
+        color: #172b4d;
+        font-size: 1.55rem;
+        line-height: 1.15;
+      }
+
+      #projects .project-card p {
+        color: #52647e;
+        font-size: 0.98rem;
+        line-height: 1.65;
+      }
+
+      #projects .project-card .tag-list {
+        margin-top: auto;
+      }
+
+      #projects .project-card .tag {
+        padding: 7px 10px;
+        border: 1px solid #e3eaf3;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84);
+        color: #52647e;
+        font-weight: 700;
+      }
+
+      #projects .project-card:first-child {
+        --project-accent: #9bd6ff;
+        grid-column: span 7;
+        min-height: 340px;
+        padding: 38px;
+        border: 1px solid rgba(21, 94, 239, 0.38);
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow:
+          0 0 0 1px rgba(21, 94, 239, 0.08),
+          0 12px 38px rgba(21, 94, 239, 0.12);
+        color: #172b4d;
+      }
+
+      #projects .project-card:first-child::after {
+        display: none;
+      }
+
+      #projects .project-card:first-child > * {
+        position: relative;
+        z-index: 1;
+        max-width: 100%;
+      }
+
+      #projects .project-card:first-child .eyebrow-mini {
+        padding: 8px 12px;
+        border: 1px solid rgba(21, 94, 239, 0.22);
+        border-radius: 999px;
+        background: #edf4ff;
+        color: #155eef;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      #projects .project-card:first-child h3 {
+        color: #111827;
+        font-size: clamp(2rem, 3.2vw, 2.8rem);
+        letter-spacing: -0.055em;
+      }
+
+      #projects .project-card:first-child p {
+        color: #52647e;
+        font-size: 1.05rem;
+      }
+
+      #projects .project-card:first-child .tag {
+        border-color: rgba(21, 94, 239, 0.3);
+        background: #ffffff;
+        color: #155eef;
+      }
+
+      #projects .project-card:first-child:hover {
+        border-color: rgba(21, 94, 239, 0.65);
+        box-shadow:
+          0 0 0 1px rgba(21, 94, 239, 0.16),
+          0 0 24px rgba(21, 94, 239, 0.2),
+          0 24px 52px rgba(30, 48, 83, 0.12);
+      }
+
+      #experience .experience-item,
+      #experience .experience-item:hover,
+      #experience .experience-item:focus-within {
+        background: #ffffff;
+        color: #172b4d;
+      }
+
+      #experience .experience-item:hover {
+        border-color: rgba(21, 94, 239, 0.28);
+        box-shadow: 0 22px 48px rgba(30, 64, 175, 0.12);
+      }
+
+      #experience .experience-item .meta {
+        color: #155eef;
+        font-weight: 750;
+      }
+
+      .section-header .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #155eef;
+        box-shadow: none;
+        font-size: 1rem;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .section-header .kicker::before {
+        display: block;
+        flex: 0 0 30px;
+        width: 30px;
+        height: 4px;
+        background: #155eef;
+        content: "";
+      }
+
+      #experience .section-header h2,
+      #projects .section-header h2 {
+        font-size: clamp(2.6rem, 5vw, 4.4rem);
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+      }
+
+      #skills .section-header .kicker {
+        color: #155eef;
+        font-weight: 900;
+      }
+
+      #projects .project-card:nth-child(n + 1) {
+        border: 4px solid #155eef;
+        box-shadow: none;
+      }
+
+      #projects .project-card:hover {
+        box-shadow: none;
+      }
+
+      #experience .section-header .kicker,
+      #projects .section-header .kicker {
+        font-weight: 900;
+      }
+
+      #experience .section-header .kicker::before,
+      #projects .section-header .kicker::before,
+      #skills .section-header .kicker::before,
+      #certificates .section-header .kicker::before,
+      #contact .section-header .kicker::before {
+        display: none;
+      }
+
+      @media (max-width: 640px) {
+        #experience .section-header h2,
+        #projects .section-header h2 {
+          font-size: clamp(2.3rem, 8.5vw, 3rem);
+        }
+
+      }
+
+      .project-year {
+        color: #155eef;
+        font-size: 0.88rem;
+        font-weight: 750;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        #projects .project-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 24px 52px rgba(30, 48, 83, 0.15);
+        }
+
+        #projects .project-card:first-child:hover {
+          box-shadow: 0 30px 64px rgba(21, 65, 138, 0.3);
+        }
+      }
+
+      @media (max-width: 980px) {
+        #projects .project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        #projects .project-card,
+        #projects .project-card:nth-child(n + 2) {
+          grid-column: span 1;
+          min-height: 290px;
+        }
+
+        #projects .project-card:first-child,
+        #projects .project-card:nth-child(2) {
+          grid-column: span 2;
+          min-height: 300px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        #projects .project-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+
+        #projects .project-card,
+        #projects .project-card:first-child,
+        #projects .project-card:nth-child(2),
+        #projects .project-card:nth-child(n + 2) {
+          grid-column: 1;
+          min-height: 250px;
+          padding: 24px;
+          border-radius: 20px;
+        }
+
+        #projects .project-card:first-child > * {
+          max-width: 100%;
+        }
+
+        #projects .project-card:first-child h3 {
+          font-size: 2rem;
+        }
+      }
+
+      #projects .project-card,
+      #projects .project-card:first-child,
+      #projects .project-card:hover,
+      #projects .project-card:first-child:hover {
+        box-shadow: none;
+      }
+
+      #certificates .cert-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      #certificates .cert-card,
+      #certificates .cert-card:hover {
+        min-height: 180px;
+        padding: 24px;
+        border: 3px solid #155eef;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: none;
+        transform: none;
+      }
+
+      #certificates .cert-card strong {
+        color: #111827;
+        font-size: 1.15rem;
+        font-weight: 850;
+        line-height: 1.25;
+      }
+
+      #certificates .cert-card .meta {
+        color: #155eef;
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      #certificates .cert-period {
+        color: #1748a8;
+        font-size: 0.78rem;
+        font-weight: 850;
+        line-height: 1.35;
+      }
+
+      #certificates .cert-card p {
+        margin: 0;
+        color: #52647e;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      #certificates a.cert-card {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      #certificates a.cert-card:focus-visible {
+        outline: 3px solid #155eef;
+        outline-offset: 3px;
+      }
+
+      #certificates .cert-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        padding: 10px 14px;
+        border: 1px solid #155eef;
+        border-radius: 9px;
+        background: #155eef;
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      #certificates .cert-action-pending {
+        border-color: #c7d2e3;
+        background: #eef2f8;
+        color: #63748b;
+      }
+
+      #certificates .cert-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        padding: 6px 9px;
+        border: 1px solid rgba(21, 94, 239, 0.2);
+        border-radius: 999px;
+        background: #edf4ff;
+        color: #155eef;
+        font-size: 0.67rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      #certificates a.cert-card:hover .cert-action {
+        border-color: #0b4ed8;
+        background: #0b4ed8;
+      }
+
+      @media (max-width: 980px) {
+        #certificates .cert-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        #certificates .cert-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        #certificates .cert-card,
+        #certificates .cert-card:hover {
+          min-height: 0;
+          padding: 20px;
+        }
+      }
+
+      #education .education-journey::before {
+        height: 3px;
+        background: #155eef;
+      }
+
+      #education .section-header .kicker::before {
+        display: none;
+      }
+
+      #education .education-stop,
+      #education .education-stop.featured {
+        min-height: 280px;
+        padding: 30px 26px 26px;
+        border: 3px solid #155eef;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: none;
+      }
+
+      #education .education-stop.featured {
+        background: #edf4ff;
+      }
+
+      #education .education-stop::before {
+        width: 18px;
+        height: 18px;
+        border: 4px solid #ffffff;
+        background: #155eef;
+        box-shadow: 0 0 0 2px #155eef;
+      }
+
+      #education .education-level {
+        padding: 7px 10px;
+        border: 1px solid #c9dcff;
+        border-radius: 8px;
+        background: #edf4ff;
+        color: #155eef;
+        font-size: 0.68rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+      }
+
+      #education .education-period {
+        margin-bottom: 14px;
+        font-size: 1.2rem;
+        font-weight: 900;
+      }
+
+      #education .education-stop h3,
+      #education .education-stop.featured h3 {
+        color: #111827;
+        font-size: 1.5rem;
+        font-weight: 900;
+      }
+
+      #education .education-stop p {
+        color: #52647e;
+        font-size: 0.96rem;
+      }
+
+      #education .education-stop .education-grade {
+        padding: 8px 13px;
+        border: 1px solid #155eef;
+        border-radius: 9px;
+        background: #155eef;
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 900;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        #education .education-stop:hover {
+          transform: translateY(-3px);
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        #education .education-stop,
+        #education .education-stop.featured {
+          min-height: 0;
+          padding: 22px;
+        }
+
+        #education .education-stop h3,
+        #education .education-stop.featured h3 {
+          font-size: 1.35rem;
+        }
+      }
+
+      #contact .contact-box {
+        display: flex;
+        max-width: 980px;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-inline: auto;
+        padding: 64px 24px 72px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        text-align: center;
+      }
+
+      #contact {
+        background: linear-gradient(135deg, #f3f7ff, #eaf2ff);
+      }
+
+      #contact .section-header {
+        width: 100%;
+        margin: 0 0 18px;
+        padding-left: 0;
+        align-items: center;
+        text-align: center;
+      }
+
+      #contact .section-header .kicker {
+        margin-inline: auto;
+      }
+
+      #contact .section-header h2 {
+        margin: 0;
+        color: #111827;
+        font-size: clamp(2.8rem, 7vw, 5rem);
+        font-weight: 900;
+        letter-spacing: -0.065em;
+        line-height: 1;
+      }
+
+      #contact .section-header h2 span {
+        display: block;
+        color: #155eef;
+      }
+
+      #contact .contact-box > p {
+        max-width: 44rem;
+        margin: 0 auto 34px;
+        color: #52647e;
+        font-size: 1.08rem;
+        line-height: 1.75;
+      }
+
+      #contact .contact-box .button-row {
+        justify-content: center;
+        gap: 16px;
+        margin: 0;
+      }
+
+      #contact .contact-box .btn {
+        min-width: 190px;
+        min-height: 58px;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border: 2px solid #c9dcff;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #155eef;
+        font-size: 0.95rem;
+        font-weight: 850;
+        box-shadow: none;
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+
+      #contact .contact-box .btn.primary {
+        border-color: #155eef;
+        background: #155eef;
+        color: #ffffff;
+      }
+
+      #contact .contact-box .btn:hover {
+        transform: translateY(-2px);
+        border-color: #0b4ed8;
+      }
+
+      #contact .contact-box .btn.secondary:hover {
+        background: #edf4ff;
+      }
+
+      #contact .contact-box .btn.primary:hover {
+        background: #0b4ed8;
+        color: #ffffff;
+      }
+
+      #experience .section-header h2,
+      #projects .section-header h2,
+      #skills .section-header h2,
+      #education .section-header h2,
+      #certificates .section-header h2,
+      #contact .section-header h2 {
+        font-size: clamp(0.9rem, 3.5vw, 3.2rem);
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+
+      #contact .section-header h2 span {
+        display: inline;
+      }
+
+      @keyframes hero-portrait-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes hero-frame-pulse {
+        0%, 100% { box-shadow: 0 0 0 3px #155eef, 0 10px 24px rgba(21, 94, 239, 0.12); }
+        50% { box-shadow: 0 0 0 3px #155eef, 0 18px 38px rgba(21, 94, 239, 0.24); }
+      }
+
+      @keyframes hero-image-backplate {
+        0%, 100% { transform: rotate(4deg) translateY(0); }
+        50% { transform: rotate(1deg) translateY(-5px); }
+      }
+
+      @keyframes hero-orbit-pulse {
+        0%, 100% { transform: rotate(-3deg) translateY(0); }
+        50% { transform: rotate(2deg) translateY(-4px); }
+      }
+
+      @keyframes hero-dot-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.35); }
+      }
+
+      @keyframes hero-project-dot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+      }
+
+      .hero {
+        position: relative;
+      }
+
+      .hero-grid > .portrait-wrap {
+        position: relative;
+        width: 100%;
+        max-width: none;
+        justify-self: center;
+        margin: 0;
+        left: 0;
+        padding: 0;
+        animation: none;
+        transform: none;
+        transition: none;
+      }
+
+      .hero-grid > div:first-child {
+        align-self: start;
+      }
+
+      .portrait-wrap::before,
+      .portrait-wrap::after {
+        display: none;
+      }
+
+      .portrait-orbit {
+        display: none;
+      }
+
+      .portrait-card {
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        animation: none;
+        transition: none;
+      }
+
+      .portrait-card:hover {
+        transform: none;
+      }
+
+      .portrait-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 0.82;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 0;
+      }
+
+      .project-highlight {
+        position: relative;
+        display: block;
+        width: 100%;
+        margin: 12px 0 0;
+        padding: 14px 16px;
+        border: 0;
+        border-radius: 12px;
+        background: linear-gradient(120deg, #155eef, #0b4ed8);
+        color: #ffffff;
+        box-shadow: none;
+        backdrop-filter: none;
+        transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .project-highlight:hover,
+      .project-highlight:focus-visible {
+        transform: translateY(-2px);
+        background: linear-gradient(120deg, #0b4ed8, #0842bd);
+        box-shadow: 0 8px 18px rgba(21, 94, 239, 0.12);
+      }
+
+      .project-highlight-kicker {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #dce9ff;
+        margin-bottom: 4px;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        font-weight: 800;
+      }
+
+      .project-highlight strong {
+        color: #ffffff;
+        font-size: 1.05rem;
+      }
+
+      .project-highlight strong span {
+        border-color: rgba(255, 255, 255, 0.6);
+        background: #ffffff;
+        color: #155eef;
+      }
+
+      @media (min-width: 901px) {
+        main > section.hero {
+          min-height: var(--hero-portrait-height, 390px);
+          align-items: flex-start;
+        }
+
+        .hero > .hero-grid {
+          width: calc(100% - clamp(40px, 7.2vw, 104px));
+          max-width: none;
+          gap: clamp(28px, 4vw, 64px);
+          margin-inline: auto;
+        }
+
+        .hero-grid > div:first-child h1 {
+          margin-top: 12px;
+          font-size: clamp(3rem, 4.7vw, 4.25rem);
+          line-height: 0.98;
+          letter-spacing: -0.06em;
+        }
+
+        .hero-grid > div:first-child {
+          position: relative;
+          z-index: 2;
+        }
+
+        .hero-grid > div:first-child .hero-role {
+          margin-top: 12px;
+          font-size: clamp(1.35rem, 2.2vw, 2rem);
+        }
+
+        .hero-grid > div:first-child .lead-label {
+          margin-top: 18px;
+          font-size: 0.9rem;
+          letter-spacing: 0.08em;
+        }
+
+        .hero-grid > div:first-child .lead {
+          max-width: 760px;
+          padding: 14px 20px;
+          border: 1px solid rgba(21, 94, 239, 0.12);
+          border-left: 4px solid #155eef;
+          border-radius: 16px;
+          background: rgba(255, 255, 255, 0.82);
+          box-shadow: 0 12px 30px rgba(21, 94, 239, 0.08);
+          font-size: clamp(1rem, 1.3vw, 1.2rem);
+          line-height: 1.5;
+        }
+
+        .hero .btn {
+          min-height: 56px;
+          padding: 14px 24px;
+          border-radius: 15px;
+          font-size: 1rem;
+        }
+
+        .hero-grid > .portrait-wrap {
+          position: absolute;
+          z-index: 1;
+          top: 0;
+          right: 0;
+          bottom: auto;
+          left: auto;
+          width: var(--hero-portrait-width, 320px);
+          height: var(--hero-portrait-height, 390px);
+          aspect-ratio: auto;
+          box-sizing: border-box;
+          padding: 0;
+          isolation: isolate;
+        }
+
+        .hero::before {
+          display: block;
+          position: absolute;
+          z-index: 0;
+          top: 12%;
+          right: -31vw;
+          width: 88vw;
+          height: 140%;
+          border-radius: 50%;
+          background: radial-gradient(
+            ellipse at 42% 42%,
+            #d4e4ff 0%,
+            #d4e4ff 45%,
+            #e0ebff 82%,
+            #e8f0ff 100%
+          );
+          filter: drop-shadow(0 0 42px rgba(81, 145, 255, 0.2));
+          content: "";
+          pointer-events: none;
+        }
+
+        .portrait-card {
+          z-index: 1;
+          width: 100%;
+          height: 100%;
+          background: transparent;
+          mix-blend-mode: normal;
+        }
+
+        .portrait-card picture {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+
+        .portrait-card img {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+          object-fit: cover;
+          object-position: center 50%;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+
+        .hero-grid > .portrait-wrap {
+          position: relative;
+          top: auto;
+          right: auto;
+          bottom: auto;
+          width: min(100%, 340px);
+          max-width: 340px;
+          display: block;
+          padding: 0;
+          margin: 0;
+          animation: none;
+        }
+
+        .portrait-card {
+          flex: none;
+          height: auto;
+        }
+
+        .portrait-card img {
+          height: auto;
+          aspect-ratio: 0.82;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .hero-grid > .portrait-wrap {
+          width: min(100%, 290px);
+        }
+
+        .project-highlight {
+          padding: 12px 14px;
+        }
+
+        #contact .contact-box {
+          padding: 46px 12px 50px;
+        }
+
+        #contact .contact-box .button-row {
+          width: 100%;
+          flex-direction: column;
+        }
+
+        #contact .contact-box .btn {
+          width: 100%;
+          min-width: 0;
+        }
+      }
+
     </style>
   </head>
   <body>
@@ -4966,12 +6199,10 @@
     <header class="site-header">
       <div class="container nav">
         <a href="#home" class="brand" aria-label="Go to top">
-          <span class="brand-mark">&lt;/&gt;</span>
           <span>Sujitha</span>
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
@@ -4991,13 +6222,13 @@
           <div>
             <div class="eyebrow">&lt;/&gt; Full Stack &amp; AI Developer</div>
             <h1>
-              Muttarasu<br />
+              Muttarasu
               <span class="accent">Sujitha.</span>
             </h1>
             <p class="hero-role">Full Stack &amp; AI Developer</p>
             <p class="lead-label">Professional objective</p>
             <p class="lead">
-              Full Stack Developer with 1 year of experience building frontend and backend apps, REST APIs, and automated workflows. Skilled in React, Python, FastAPI, Flask, MongoDB, SQL, Power BI, and AI-powered products.
+              Full Stack &amp; AI Developer with hands-on experience gained through internships and real-time project development in frontend and backend development, REST API integration, database management, and workflow automation. Experienced in building AI-powered applications, integrating LLMs and intelligent agents, data analysis, and visualization. Skilled in developing scalable applications and microservices architectures, with a focus on delivering reliable and efficient software solutions.
             </p>
 
             <div class="button-row">
@@ -5017,53 +6248,10 @@
           <div class="portrait-wrap">
             <span class="portrait-orbit" aria-hidden="true"></span>
             <div class="portrait-card">
-              <img src="portrait.png" alt="Muttarasu Sujitha, full stack developer" />
-            </div>
-            <span class="portrait-availability">Available for opportunities</span>
-            <a class="project-highlight" href="#projects" aria-label="Explore the TrainerSync AI automation project">
-              <span class="project-highlight-kicker">Featured project · AI automation</span>
-              <strong>TrainerSync <span aria-hidden="true">↗</span></strong>
-              <p>AI-powered trainer matching and automated workflows.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="container">
-          <div class="section-header">
-            <span class="kicker">01 / About</span>
-            <h2>Developer by craft. Problem-solver by nature.</h2>
-          </div>
-
-          <div class="about-grid">
-            <div class="card about-copy">
-              <p>
-                I build software that helps people move faster, make better decisions, and turn ideas into usable products.
-                My work spans frontend engineering, backend APIs, workflow automation, data visualization, and AI-assisted experiences.
-              </p>
-              <p>
-                With hands-on experience in React.js, FastAPI, Python, MongoDB, SQL, Power BI, and AI tooling, I enjoy building
-                practical systems that combine technical quality with real-world usability.
-              </p>
-              <p>
-                I’m especially interested in AI-driven products, automation, and developer-friendly interfaces that simplify complexity.
-              </p>
-            </div>
-
-            <div class="about-metrics">
-              <div class="metric card">
-                <strong>Full Stack</strong>
-                <span>Frontend, backend, and APIs</span>
-              </div>
-              <div class="metric card">
-                <strong>AI &amp; Data</strong>
-                <span>AI agents, RAG, and analytics</span>
-              </div>
-              <div class="metric card">
-                <strong>Workshop Leader</strong>
-                <span>Trained 200+ participants</span>
-              </div>
+              <picture>
+                <source media="(min-width: 901px)" srcset="portrait-cutout.png" />
+                <img src="portrait.png" alt="Muttarasu Sujitha, full stack developer" />
+              </picture>
             </div>
           </div>
         </div>
@@ -5072,7 +6260,7 @@
       <section id="experience">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">02 / Experience</span>
+            <span class="kicker">Experience</span>
             <h2>Where I’ve built and shipped.</h2>
           </div>
 
@@ -5110,17 +6298,18 @@
       <section id="projects">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">03 / Projects</span>
-            <h2>Selected work with practical impact.</h2>
+            <span class="kicker">Projects</span>
+            <h2>Projects with real impact.</h2>
           </div>
 
           <div class="project-grid">
             <article class="card project-card">
-              <span class="eyebrow-mini">AI Workflow</span>
+              <span class="eyebrow-mini">Featured · AI Workflow</span>
               <h3>TrainerSync</h3>
               <p>
                 An AI-powered trainer matching and automation platform designed to streamline recruitment and onboarding processes.
               </p>
+              <span class="project-year">Project · 2026</span>
               <div class="tag-list">
                 <span class="tag">React</span>
                 <span class="tag">FastAPI</span>
@@ -5135,6 +6324,7 @@
               <p>
                 An intelligent job application platform that discovers matching opportunities, automates applications, and tracks recruitment outcomes across LinkedIn, Naukri, and company career portals.
               </p>
+              <span class="project-year">Project · 2026</span>
               <div class="tag-list">
                 <span class="tag">Python</span>
                 <span class="tag">React.js</span>
@@ -5149,6 +6339,7 @@
               <p>
                 A donation management web app connecting donors and recipients with secure registration and request workflows.
               </p>
+              <span class="project-year">Project · 2024</span>
               <div class="tag-list">
                 <span class="tag">Flask</span>
                 <span class="tag">MongoDB</span>
@@ -5162,6 +6353,7 @@
               <p>
                 A web-based checker for HackerRank, LeetCode, and CodeChef. Compares code submissions, calculates similarity percentages, and provides an admin panel to review submissions and results.
               </p>
+              <span class="project-year">Project · 2025</span>
               <div class="tag-list">
                 <span class="tag">Python</span>
                 <span class="tag">Flask</span>
@@ -5175,6 +6367,7 @@
               <p>
                 An interactive Power BI dashboard using KPI-based visualizations to explore sales performance and customer trends, turning real-world data into actionable insights.
               </p>
+              <span class="project-year">Project · 2023</span>
               <div class="tag-list">
                 <span class="tag">Power BI</span>
                 <span class="tag">Data Analysis</span>
@@ -5188,7 +6381,7 @@
       <section id="skills">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">04 / Skills</span>
+            <span class="kicker">Skills</span>
             <h2>Tools I use to build and ship.</h2>
             <p>A practical toolkit across product development, AI workflows, and data.</p>
           </div>
@@ -5272,12 +6465,13 @@
       <section id="education">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">05 / Education</span>
+            <span class="kicker">Education</span>
             <h2>Academic background.</h2>
           </div>
 
           <ol class="education-journey" aria-label="Academic journey">
             <li class="education-stop">
+              <span class="education-level">Secondary School</span>
               <span class="education-period">2020</span>
               <h3>SSC</h3>
               <p>Zilla Parishad High School</p>
@@ -5285,6 +6479,7 @@
             </li>
 
             <li class="education-stop">
+              <span class="education-level">Higher Secondary</span>
               <span class="education-period">2020 – 2022</span>
               <h3>Intermediate · MPC</h3>
               <p>Narayana Junior College</p>
@@ -5292,6 +6487,7 @@
             </li>
 
             <li class="education-stop featured">
+              <span class="education-level">Bachelor’s Degree</span>
               <span class="education-period">2022 – 2026</span>
               <h3>B.Tech · ECE</h3>
               <p>Gouthami Institute of Technology and Management for Women</p>
@@ -5304,49 +6500,64 @@
       <section id="certificates">
         <div class="container">
           <div class="section-header">
-            <span class="kicker">06 / Certificates</span>
+            <span class="kicker">Certificates</span>
             <h2>Recognition and learning milestones.</h2>
           </div>
 
           <div class="cert-grid">
-            <div class="card cert-card">
+            <a class="card cert-card" href="https://drive.google.com/file/d/10k4HXk6fO_0L8jhn2--JYc41iexLLhvp/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View original Python 101 certificate">
+              <span class="cert-badge">Certificate</span>
               <strong>Python 101</strong>
               <span class="meta">IBM</span>
+              <span class="cert-period">October 2023</span>
               <p>Python programming fundamentals and practical problem solving.</p>
-            </div>
+              <span class="cert-action">View certificate <span aria-hidden="true">↗</span></span>
+            </a>
 
-            <div class="card cert-card">
+            <a class="card cert-card" href="https://drive.google.com/file/d/1e-vDS8YagLw9Zd6ziwDHDm02qkazRBVk/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View original Power BI certificate">
+              <span class="cert-badge">Certificate</span>
               <strong>Power BI</strong>
               <span class="meta">SkillUp</span>
+              <span class="cert-period">December 2023</span>
               <p>Dashboard design, data analysis, reporting, and data storytelling.</p>
-            </div>
+              <span class="cert-action">View certificate <span aria-hidden="true">↗</span></span>
+            </a>
 
-            <div class="card cert-card">
+            <a class="card cert-card" href="https://drive.google.com/file/d/1nfAUQub2R9YjTcgz4xiRWuTPuTvXyiqg/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View original AI and Machine Learning certificate">
+              <span class="cert-badge">Certificate</span>
               <strong>AI &amp; Machine Learning</strong>
               <span class="meta">NexHub</span>
+              <span class="cert-period">May 2025 – July 2025</span>
               <p>Foundations of machine learning, model workflows, and applications.</p>
-            </div>
+              <span class="cert-action">View certificate <span aria-hidden="true">↗</span></span>
+            </a>
 
             <div class="card cert-card">
+              <span class="cert-badge">Certificate</span>
               <strong>Full Stack Development</strong>
               <span class="meta">Clahan Technologies</span>
+              <span class="cert-period">January 2026 – December 2026</span>
               <p>Frontend, backend, REST APIs, databases, and integrated applications.</p>
+              <span class="cert-action cert-action-pending">View certificate</span>
             </div>
 
-            <div class="card cert-card">
+            <a class="card cert-card" href="https://drive.google.com/file/d/1VY35C9-ElS6COHf6-IcKTgINmkFZjxsQ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View original Web Development certificate">
+              <span class="cert-badge">Certificate</span>
               <strong>Web Development</strong>
               <span class="meta">1STOP</span>
+              <span class="cert-period">February 2024 – June 2024</span>
               <p>Responsive web development with modern HTML, CSS, and JavaScript.</p>
-            </div>
+              <span class="cert-action">View certificate <span aria-hidden="true">↗</span></span>
+            </a>
           </div>
         </div>
       </section>
 
       <section id="contact">
         <div class="container contact-box">
-          <div class="section-header" style="margin-bottom: 18px; text-align: center; align-items: center;">
-            <span class="kicker">07 / Contact</span>
-            <h2>Let’s build something useful.</h2>
+          <div class="section-header">
+            <span class="kicker">Contact</span>
+            <h2>Let’s build <span>something useful.</span></h2>
           </div>
           <p>
             I’m open to software engineering, AI product, and automation opportunities where strong engineering,
@@ -5354,9 +6565,9 @@
           </p>
 
           <div class="button-row center">
-            <a class="btn primary" href="https://www.linkedin.com/in/sujitha-m-b42a99340" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn secondary" href="https://github.com/muttarasusujitha" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn secondary" href="resume.pdf?v=20261205" target="_blank" rel="noopener noreferrer">View Resume</a>
+            <a class="btn primary" href="https://www.linkedin.com/in/sujitha-m-b42a99340" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="https://github.com/muttarasusujitha" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="resume.pdf?v=20261205" target="_blank" rel="noopener noreferrer">View Resume <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -5373,6 +6584,42 @@
       const progress = document.querySelector(".scroll-progress");
       const menuButton = document.querySelector(".menu-button");
       const navLinks = document.querySelector(".nav-links");
+      const hero = document.querySelector(".hero");
+      const heroCopy = hero.querySelector(".hero-grid > div:first-child");
+      const siteHeader = document.querySelector(".site-header");
+
+      const fitHeroPortrait = () => {
+        if (window.innerWidth <= 900) {
+          hero.style.removeProperty("--hero-portrait-height");
+          hero.style.removeProperty("--hero-portrait-width");
+          return;
+        }
+
+        const heroRight = hero.getBoundingClientRect().right;
+        const copyRight = heroCopy.getBoundingClientRect().right;
+        const gutter = Math.min(24, Math.max(20, window.innerWidth * 0.02));
+        const imageAspectRatio = 0.84;
+        const maxImageWidth = Math.min(
+          window.innerWidth * 0.5 - gutter,
+          heroRight - copyRight + 24
+        );
+        const maxImageHeight = window.innerHeight - siteHeader.getBoundingClientRect().height;
+        const height = Math.max(
+          0,
+          Math.min(maxImageHeight, maxImageWidth / imageAspectRatio)
+        );
+        const width = height * imageAspectRatio;
+
+        hero.style.setProperty("--hero-portrait-height", `${height}px`);
+        hero.style.setProperty("--hero-portrait-width", `${Math.max(0, width)}px`);
+      };
+
+      fitHeroPortrait();
+      window.addEventListener("resize", fitHeroPortrait);
+      window.addEventListener("load", fitHeroPortrait, { once: true });
+      if (document.fonts) {
+        document.fonts.ready.then(fitHeroPortrait);
+      }
 
       window.addEventListener("scroll", () => {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
