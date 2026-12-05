@@ -4841,6 +4841,52 @@
           line-height: 1.2;
         }
       }
+
+      :root {
+        --section-header-height: 78px;
+      }
+
+      html,
+      body {
+        overflow-x: clip;
+      }
+
+      html {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: var(--section-header-height);
+      }
+
+      main > section.hero,
+      main > section:not(.hero) {
+        min-height: calc(100vh - var(--section-header-height));
+        min-height: calc(100svh - var(--section-header-height));
+        scroll-margin-top: 0;
+        scroll-snap-align: start;
+      }
+
+      main > section:not(.hero) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      @media (max-width: 980px) {
+        :root {
+          --section-header-height: 68px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --section-header-height: 62px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-snap-type: y proximity;
+        }
+      }
     </style>
   </head>
   <body>
@@ -5275,6 +5321,50 @@
           menuButton.setAttribute("aria-expanded", "false");
         });
       });
+
+      const pageSections = Array.from(document.querySelectorAll("main > section"));
+      let lastSectionScroll = Number.NEGATIVE_INFINITY;
+
+      window.addEventListener("wheel", (event) => {
+        if (event.ctrlKey || event.deltaY === 0) return;
+
+        const headerHeight = Number.parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--section-header-height")
+        ) || 0;
+        const currentIndex = pageSections.findIndex((section) => {
+          const bounds = section.getBoundingClientRect();
+          return bounds.top <= headerHeight + 1 && bounds.bottom > headerHeight + 1;
+        });
+
+        if (currentIndex < 0) return;
+
+        const currentSection = pageSections[currentIndex];
+        const currentBounds = currentSection.getBoundingClientRect();
+        const scrollingDown = event.deltaY > 0;
+        const sectionIsTallerThanViewport = currentBounds.bottom > window.innerHeight + 1;
+
+        if (
+          (scrollingDown && sectionIsTallerThanViewport) ||
+          (!scrollingDown && currentBounds.top < headerHeight - 1)
+        ) {
+          return;
+        }
+
+        const nextSection = pageSections[currentIndex + (scrollingDown ? 1 : -1)];
+        if (!nextSection) return;
+
+        event.preventDefault();
+
+        const now = performance.now();
+        if (now - lastSectionScroll < 700) return;
+        lastSectionScroll = now;
+
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth";
+        const nextTop = window.scrollY + nextSection.getBoundingClientRect().top - headerHeight;
+        window.scrollTo({ top: nextTop, behavior });
+      }, { passive: false });
 
       const revealTargets = document.querySelectorAll(
         "main section .section-header, main section .card, main section .experience-item, main section .education-stop, .portrait-wrap"
